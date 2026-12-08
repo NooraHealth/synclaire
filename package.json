@@ -1,6 +1,6 @@
 {
   "name": "@noorahealth/synclaire",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Offline-first local database and sync for React Native on expo-sqlite, wire- and file-compatible with WatermelonDB sync.",
   "license": "UNLICENSED",
   "private": false,
