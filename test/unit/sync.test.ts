@@ -37,13 +37,13 @@ describe('synchronize: pull', () => {
       timestamp: 1000,
     }));
     await synchronize({ database: db, pullChanges: pull, sendCreatedAsUpdated: true, logger: quiet });
-    expect(pull).toHaveBeenCalledWith({ lastPulledAt: null, schemaVersion: 3, migration: null });
+    expect(pull).toHaveBeenCalledWith({ lastPulledAt: null, schemaVersion: 4, migration: null });
     expect(quiet.warn).toHaveBeenCalledWith(expect.stringContaining('patients'));
     expect(await rows(driver, 'patient_sessions')).toEqual([
       { id: 's1', _status: 'synced', _changed: '', feedback: 'f', no_of_patients: 0 },
     ]);
     expect(await db.localStorage.get('__watermelon_last_pulled_at')).toBe('1000');
-    expect(await db.localStorage.get('__watermelon_last_pulled_schema_version')).toBe('3');
+    expect(await db.localStorage.get('__watermelon_last_pulled_schema_version')).toBe('4');
 
     await db.localStorage.set('__watermelon_last_pulled_schema_version', '2');
     await synchronize({ database: db, pullChanges: async () => ({ changes: empty(), timestamp: 2000 }), logger: quiet });

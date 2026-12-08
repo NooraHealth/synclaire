@@ -56,14 +56,27 @@ describe('defineSchema', () => {
     expectTypeOf<Session['id']>().toEqualTypeOf<string>();
     expectTypeOf<Session['syncStatus']>().toEqualTypeOf<'synced' | 'created' | 'updated' | 'deleted'>();
     expect(schema.version).toBe(1);
-    expect(inSchema.version).toBe(3);
+    expect(inSchema.version).toBe(4);
   });
 });
 
 describe('DDL', () => {
   it('matches the DDL WatermelonDB wrote in the probe (golden)', async () => {
     const golden = readFixture<DbDump>('05-db-after-s2.json');
-    const { path, driver } = await openTestDb(inSchema);
+    // The probe fixture was captured at India schema v3 (before trainer_type was added in v4).
+    const nurses = inSchema.tables.nurses!;
+    const inSchemaV3 = {
+      ...inSchema,
+      version: 3,
+      tables: {
+        ...inSchema.tables,
+        nurses: {
+          ...nurses,
+          columns: nurses.columns.filter(c => c.name !== 'trainer_type'),
+        },
+      },
+    };
+    const { path, driver } = await openTestDb(inSchemaV3);
     await driver.close();
     const dump = dumpFile(path);
     expect(dump.ddl).toEqual(golden.ddl);

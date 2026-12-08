@@ -31,9 +31,9 @@ const { encodeMigrationSteps } = require('@nozbe/watermelondb/adapters/sqlite/en
 describe('migration runner', () => {
   it('creates a fresh database at the schema version', async () => {
     const { db, path } = await openTestDb(synclaireSchema('in'));
-    expect(db.setup).toEqual({ action: 'created', fromVersion: 0, toVersion: 3 });
+    expect(db.setup).toEqual({ action: 'created', fromVersion: 0, toVersion: 4 });
     await db.close();
-    expect(dumpFile(path).user_version).toBe(3);
+    expect(dumpFile(path).user_version).toBe(4);
   });
 
   it('does nothing when already at the version', async () => {

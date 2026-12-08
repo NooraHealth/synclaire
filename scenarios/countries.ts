@@ -40,7 +40,7 @@ const s = (name: string, isOptional = false): ColSpec => ({ name, type: 'string'
 
 export const COUNTRY_SPECS: Record<CountryCode, CountrySpec> = {
   in: {
-    version: 3,
+    version: 4,
     sessions: [
       n('date'), s('time_slot'), n('created_at'), n('updated_at'), s('created_by'), s('location', true),
       s('class_type'), n('no_of_participants'), n('no_of_estimated_res_signups'), n('no_of_patients'),
@@ -49,14 +49,16 @@ export const COUNTRY_SPECS: Record<CountryCode, CountrySpec> = {
     nurses: [
       s('number'), s('state'), s('name'), s('designation'), s('facility'), s('facility_type'),
       s('condition_area'), n('date_of_tot'), s('account_status'), n('privacy_consent_timestamp', true),
+      s('trainer_type', true),
     ],
     migrations: [
       { toVersion: 2, table: 'patient_sessions', columns: [n('no_of_patients'), n('no_of_caregivers'), s('time_slot')] },
       { toVersion: 3, table: 'nurses', columns: [n('privacy_consent_timestamp')] },
+      { toVersion: 4, table: 'nurses', columns: [s('trainer_type', true)] },
     ],
   },
   bd: {
-    version: 2,
+    version: 3,
     sessions: [
       n('date'), n('created_at'), n('updated_at'), s('created_by'), s('location'), s('class_type'),
       n('no_of_caregivers'), n('no_of_male_caregivers'), n('no_of_patients'), n('no_of_estimated_res_signups'),
@@ -64,12 +66,15 @@ export const COUNTRY_SPECS: Record<CountryCode, CountrySpec> = {
     ],
     nurses: [
       s('number'), s('name'), s('state'), n('date_of_tot'), n('date_of_birth'), s('designation'), s('facility'),
-      s('facility_type'), s('account_status'), n('privacy_consent_timestamp', true),
+      s('facility_type'), s('account_status'), n('privacy_consent_timestamp', true), s('trainer_type', true),
     ],
-    migrations: [{ toVersion: 2, table: 'nurses', columns: [n('privacy_consent_timestamp')] }],
+    migrations: [
+      { toVersion: 2, table: 'nurses', columns: [n('privacy_consent_timestamp')] },
+      { toVersion: 3, table: 'nurses', columns: [s('trainer_type', true)] },
+    ],
   },
   id: {
-    version: 3,
+    version: 4,
     sessions: [
       n('date'), n('created_at'), n('updated_at'), n('photo_consent_timestamp', true), s('created_by'),
       s('location', true), s('class_type'), s('health_topic'), s('intervention_type'), s('supporting_activity'),
@@ -79,7 +84,7 @@ export const COUNTRY_SPECS: Record<CountryCode, CountrySpec> = {
     ],
     nurses: [
       s('number'), s('province'), s('name'), n('date_of_birth'), s('designation'), s('facility'), s('facility_type'),
-      n('date_of_tot'), s('account_status'), n('privacy_consent_timestamp', true),
+      n('date_of_tot'), s('account_status'), n('privacy_consent_timestamp', true), s('trainer_type', true),
     ],
     migrations: [
       {
@@ -91,19 +96,23 @@ export const COUNTRY_SPECS: Record<CountryCode, CountrySpec> = {
         ],
       },
       { toVersion: 3, table: 'nurses', columns: [n('privacy_consent_timestamp')] },
+      { toVersion: 4, table: 'nurses', columns: [s('trainer_type', true)] },
     ],
   },
   np: {
-    version: 2,
+    version: 3,
     sessions: [
       n('date'), s('time_slot'), n('created_at'), n('updated_at'), s('created_by'), s('class_type'),
       n('no_of_patients'), n('no_of_caregivers'), n('session_photo_count'), s('feedback', true),
     ],
     nurses: [
       s('number'), s('province'), s('name'), s('designation'), s('facility'), s('facility_type'), s('department'),
-      n('date_of_tot'), s('account_status'), n('privacy_consent_timestamp', true),
+      n('date_of_tot'), s('account_status'), n('privacy_consent_timestamp', true), s('trainer_type', true),
     ],
-    migrations: [{ toVersion: 2, table: 'nurses', columns: [n('privacy_consent_timestamp')] }],
+    migrations: [
+      { toVersion: 2, table: 'nurses', columns: [n('privacy_consent_timestamp')] },
+      { toVersion: 3, table: 'nurses', columns: [s('trainer_type', true)] },
+    ],
   },
 };
 
