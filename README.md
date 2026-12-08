@@ -110,6 +110,34 @@ file, enables WAL and a busy timeout, and runs every write in an exclusive trans
 
 In Node (tests, scripts), use `BetterSqliteDriver` from `synclaire/testing`.
 
+### Opening a database (Web / PWA)
+
+```ts
+import { openDatabase } from '@noorahealth/synclaire';
+import { openWebSqliteDriver } from '@noorahealth/synclaire/web';
+
+const driver = await openWebSqliteDriver({
+  databaseName: `in_${userId}.db`,
+  // 'auto' (default): OPFSCoopSyncVFS in a Dedicated Worker (no COOP/COEP headers required),
+  // falling back to IDBBatchAtomicVFS (IndexedDB) when OPFS is unavailable.
+  storage: 'auto',
+});
+const db = await openDatabase({ driver, schema, migrations });
+```
+
+`openWebSqliteDriver` options:
+
+| Option | Default | Purpose |
+| --- | --- | --- |
+| `storage` | `'auto'` | `'auto'` (OPFS -> IndexedDB fallback), `'opfs'`, `'idb'`, or `'memory'` |
+| `wasmUrl` | bundled | Custom URL to `wa-sqlite-async.wasm` (for PWA Service Worker precaching) |
+| `wasmBinary` | — | Pre-loaded WASM bytes (for offline precaching or Node tests) |
+| `useWorker` | `true` | Run SQLite in a Dedicated Worker so queries never block the UI thread |
+| `worker` | built-in | Custom Worker instance or factory (e.g. `() => new Worker(...)` for Vite/Webpack) |
+| `busyTimeoutMs` | `5000` | SQLite `PRAGMA busy_timeout` |
+
+For Vite + PWA apps, exclude `@journeyapps/wa-sqlite` from `optimizeDeps`, enable ES workers (`worker: { format: 'es' }`), and include `*.wasm` in your Service Worker precache glob so cold offline starts load without network access.
+
 ## Reading and querying
 
 ```ts

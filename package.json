@@ -23,6 +23,14 @@
       "import": "./dist/expo/index.js",
       "require": "./dist/expo/index.cjs"
     },
+    "./web": {
+      "types": "./dist/web/index.d.ts",
+      "import": "./dist/web/index.js",
+      "require": "./dist/web/index.cjs"
+    },
+    "./web/worker": {
+      "import": "./dist/web/worker.js"
+    },
     "./react": {
       "types": "./dist/react/index.d.ts",
       "react-native": "./src/react/index.tsx",
@@ -51,6 +59,7 @@
     "test": "vitest run --project unit --project differential",
     "test:unit": "vitest run --project unit",
     "test:differential": "vitest run --project differential",
+    "test:web": "playwright test",
     "test:backend": "bash scripts/backend-up.sh && vitest run --project backend",
     "bench": "node --import tsx bench/run.ts",
     "check": "npm run typecheck && npm run lint && npm run test",
@@ -63,10 +72,14 @@
     "example:bare:android": "bash scripts/run-example-bare-android.sh"
   },
   "peerDependencies": {
+    "@journeyapps/wa-sqlite": ">=1",
     "expo-sqlite": ">=15",
     "react": ">=18"
   },
   "peerDependenciesMeta": {
+    "@journeyapps/wa-sqlite": {
+      "optional": true
+    },
     "expo-sqlite": {
       "optional": true
     },
@@ -76,7 +89,9 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@journeyapps/wa-sqlite": "^2.0.10",
     "@nozbe/watermelondb": "^0.27.1",
+    "@playwright/test": "^1.65.2",
     "@testing-library/react": "^16.3.3",
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^22.20.5",

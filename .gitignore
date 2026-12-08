@@ -12,3 +12,4 @@ example/.expo/
 example/node_modules/
 example/fixtures/
 example/reports/
+test-results/
